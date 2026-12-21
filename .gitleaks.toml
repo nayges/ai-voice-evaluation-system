@@ -1,0 +1,6 @@
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Local development and CI-only PostgreSQL test passwords"
+regexes = ['''voiceeval_local_dev''', '''voiceeval_ci_only''']

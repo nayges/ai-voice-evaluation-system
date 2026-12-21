@@ -1,0 +1,20 @@
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: voiceeval
+      POSTGRES_PASSWORD: voiceeval_local_dev
+      POSTGRES_DB: voiceeval
+    ports:
+      - "5433:5432"
+
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    environment:
+      DATABASE_URL: postgresql+psycopg://voiceeval:voiceeval_local_dev@db:5432/voiceeval
+    ports:
+      - "8101:8101"
+    depends_on:
+      - db
